@@ -17,19 +17,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
-      - uses: android-actions/setup-android@v3
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: 8.11.1
+          java-version: 21
+      - run: |
+          echo "ANDROID_HOME=\${ANDROID_HOME:-/usr/local/lib/android/sdk}" >> \$GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=\${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}" >> \$GITHUB_ENV
       - run: npm install && npm run build
-      - run: npm install @capacitor/core @capacitor/cli @capacitor/android
-      - run: npx cap sync android || npx cap add android
-      - run: cd android && gradle assembleDebug
+      - run: npm install --no-save @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+      - run: npx cap add android && npx cap sync android
+      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: KiroSMP-Android-APK
