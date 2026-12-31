@@ -1,0 +1,13 @@
+{
+  "appId": "gg.mcsh.kirosmp",
+  "appName": "Kiro SMP",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#090A0F"
+  }
+}

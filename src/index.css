@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-obsidian: #090A0F;
+  --color-surface: #11141C;
+  --color-surface-elevated: #171B26;
+  --color-gold: #F5C542;
+  --color-gold-hover: #FFDA6B;
+  --color-gold-muted: #C99A26;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #090A0F;
+    color: #F4F5F7;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #090A0F;
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+}
+
+/* Android / iOS safe area helpers */
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0px);
+}
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top), 0px);
+}
+
+/* Smooth focus visibility */
+:focus-visible {
+  outline: 2px solid #F5C542;
+  outline-offset: 2px;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

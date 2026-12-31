@@ -1,0 +1,6 @@
+{
+  "name": "Kiro SMP",
+  "description": "تطبيق أندرويد وويب لسيرفر ماين كرافت Kiro SMP (kirosmp.mcsh.gg) مع حالة السيرفر المباشرة وأطوار اللعب والبحث عن اللاعبين.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

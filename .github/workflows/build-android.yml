@@ -1,0 +1,76 @@
+# Build scripts and settings for Kiro SMP Android APK
+name: Build Kiro SMP Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+
+      - name: Install web dependencies & build dist
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+
+      - name: Prepare Capacitor Android project with Kiro SMP assets
+        run: |
+          mkdir -p /tmp/kiro-android-backup
+          cp -r android/app/src/main/res /tmp/kiro-android-backup/res
+          cp android/app/src/main/AndroidManifest.xml /tmp/kiro-android-backup/AndroidManifest.xml
+          cp android/app/src/main/java/gg/mcsh/kirosmp/MainActivity.java /tmp/kiro-android-backup/MainActivity.java
+
+          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+
+          rm -rf android
+          npx cap add android
+
+          cp -r /tmp/kiro-android-backup/res/* android/app/src/main/res/
+          cp /tmp/kiro-android-backup/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          mkdir -p android/app/src/main/java/gg/mcsh/kirosmp
+          cp /tmp/kiro-android-backup/MainActivity.java android/app/src/main/java/gg/mcsh/kirosmp/MainActivity.java
+
+          npx cap sync android
+
+      - name: Build Debug APK
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload Kiro SMP APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KiroSMP-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
