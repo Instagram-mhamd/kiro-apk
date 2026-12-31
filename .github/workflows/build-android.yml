@@ -42,7 +42,7 @@ jobs:
 
       - name: Install web dependencies & build dist
         run: |
-          npm install --no-audit --no-fund
+          npm install --legacy-peer-deps --no-audit --no-fund
           npm run build
 
       - name: Prepare Capacitor Android project with Kiro SMP assets
@@ -52,7 +52,7 @@ jobs:
           cp android/app/src/main/AndroidManifest.xml /tmp/kiro-android-backup/AndroidManifest.xml
           cp android/app/src/main/java/gg/mcsh/kirosmp/MainActivity.java /tmp/kiro-android-backup/MainActivity.java
 
-          npm install --no-save @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npm install --legacy-peer-deps --no-save --no-audit --no-fund @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
 
           rm -rf android
           npx cap add android

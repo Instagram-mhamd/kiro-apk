@@ -25,8 +25,8 @@ jobs:
       - run: |
           echo "ANDROID_HOME=\${ANDROID_HOME:-/usr/local/lib/android/sdk}" >> \$GITHUB_ENV
           echo "ANDROID_SDK_ROOT=\${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}" >> \$GITHUB_ENV
-      - run: npm install && npm run build
-      - run: npm install --no-save @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+      - run: npm install --legacy-peer-deps && npm run build
+      - run: npm install --legacy-peer-deps --no-save @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
       - run: npx cap add android && npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
